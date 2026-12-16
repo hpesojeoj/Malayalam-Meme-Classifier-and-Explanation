@@ -1,0 +1,91 @@
+{
+  "total_samples": 3000,
+  "train_samples": 2550,
+  "test_samples": 450,
+  "task_distributions": {
+    "Humour": {
+      "No": {
+        "count": 100,
+        "percentage": 3.33
+      },
+      "Yes": {
+        "count": 2900,
+        "percentage": 96.67
+      }
+    },
+    "Sarcasm": {
+      "No": {
+        "count": 602,
+        "percentage": 20.07
+      },
+      "Yes": {
+        "count": 2398,
+        "percentage": 79.93
+      }
+    },
+    "Irony": {
+      "No": {
+        "count": 803,
+        "percentage": 26.77
+      },
+      "Yes": {
+        "count": 2197,
+        "percentage": 73.23
+      }
+    },
+    "Emotion": {
+      "Happy": {
+        "count": 1269,
+        "percentage": 42.3
+      },
+      "Neutral": {
+        "count": 175,
+        "percentage": 5.83
+      },
+      "Angry": {
+        "count": 708,
+        "percentage": 23.6
+      },
+      "Sad": {
+        "count": 361,
+        "percentage": 12.03
+      },
+      "Surprise": {
+        "count": 317,
+        "percentage": 10.57
+      },
+      "Fear": {
+        "count": 148,
+        "percentage": 4.93
+      }
+    },
+    "Offensive": {
+      "No": {
+        "count": 1500,
+        "percentage": 50.0
+      },
+      "Yes": {
+        "count": 1500,
+        "percentage": 50.0
+      }
+    }
+  },
+  "language_distribution": {
+    "Malayalam": {
+      "count": 2147,
+      "percentage": 71.57
+    },
+    "Manglish": {
+      "count": 693,
+      "percentage": 23.1
+    },
+    "English": {
+      "count": 156,
+      "percentage": 5.2
+    },
+    "Tamil": {
+      "count": 4,
+      "percentage": 0.13
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "engine": "Multimodal Explainability & Reasoning Engine (T5 + Grad-CAM + Gradient/LIME/SHAP)",
+  "attribution_methods": [
+    "Grad-CAM",
+    "LIME",
+    "SHAP",
+    "Gradient x Input"
+  ],
+  "explainer_model": "google/flan-t5-base",
+  "n_test_samples": 450,
+  "n_samples_with_explanation": 450,
+  "metrics": {
+    "mean_token_attribution_faithfulness": 0.0127,
+    "mean_token_random_baseline": 0.0055,
+    "mean_token_faithfulness_gain": 0.0072,
+    "mean_visual_attribution_faithfulness": 0.1633,
+    "mean_visual_random_baseline": 0.0475,
+    "mean_visual_faithfulness_gain": 0.1159,
+    "mean_bleu_1_alignment": 0.312,
+    "mean_rouge_1_f1_alignment": 0.2627,
+    "mean_rouge_l_f1_alignment": 0.2462,
+    "mean_semantic_similarity": 0.9743
+  },
+  "faithfulness_per_task": {
+    "token": {
+      "humour": {
+        "attributed": 0.0014,
+        "random": 0.0012,
+        "gain": 0.0002
+      },
+      "sarcasm": {
+        "attributed": 0.0009,
+        "random": 0.0006,
+        "gain": 0.0003
+      },
+      "offensive": {
+        "attributed": 0.0525,
+        "random": 0.0241,
+        "gain": 0.0284
+      },
+      "motivational": {
+        "attributed": 0.0008,
+        "random": -0.0003,
+        "gain": 0.0011
+      },
+      "overall_sentiment": {
+        "attributed": 0.0081,
+        "random": 0.0019,
+        "gain": 0.0062
+      }
+    },
+    "visual": {
+      "humour": {
+        "attributed": 0.0362,
+        "random": 0.0046,
+        "gain": 0.0316
+      },
+      "sarcasm": {
+        "attributed": 0.1414,
+        "random": 0.0269,
+        "gain": 0.1145
+      },
+      "offensive": {
+        "attributed": 0.1782,
+        "random": 0.0463,
+        "gain": 0.1319
+      },
+      "motivational": {
+        "attributed": 0.1709,
+        "random": 0.0403,
+        "gain": 0.1306
+      },
+      "overall_sentiment": {
+        "attributed": 0.2901,
+        "random": 0.1193,
+        "gain": 0.1707
+      }
+    }
+  },
+  "notes": {
+    "faithfulness": "Drops are signed (can be negative). gain = attributed - random; gain > 0 means the attribution beats random deletion.",
+    "semantic_similarity": "MuRIL cosine similarity is known to be inflated (anisotropic embeddings); prefer BLEU/ROUGE until a sentence-level similarity model is used."
+  },
+  "sample_reasoning_outputs": [
+    {
+      "image_name": "meme_1802.jpg",
+      "cue_words": [
+        "ചോദിച്ചപ്പോൾ",
+        "#ജിതിൻ",
+        "കോമേഴ്സ്"
+      ],
+      "synthesized_explanation": "Accountancy-class joke. Harmless.",
+      "ground_truth_explanation": "Commerce-student pun. Harmless.",
+      "bleu_1": 0.25,
+      "rouge1_f1": 0.25,
+      "rougel_f1": 0.25
+    },
+    {
+      "image_name": "meme_1191.jpg",
+      "cue_words": [
+        "ഓട്",
+        "1.gb:",
+        "മൈരൻ:"
+      ],
+      "synthesized_explanation": "Mocks YouTubers who hype Mohanlal's flops. 'Oombiya' and 'vaanam' make it offensive.",
+      "ground_truth_explanation": "Mocks clickbait YouTube channels. 'Myran'/'myre' make it offensive.",
+      "bleu_1": 0.3077,
+      "rouge1_f1": 0.3636,
+      "rougel_f1": 0.3636
+    },
+    {
+      "image_name": "meme_1818.jpg",
+      "cue_words": [
+        "മൂഞ്ചികാർട്ട്*",
+        "കമ്മീഷൻ",
+        "ബിസിനസിൽ"
+      ],
+      "synthesized_explanation": "Mocks a flop with 'oombiya', 'vaanam'. Offensive.",
+      "ground_truth_explanation": "Mocks MLM schemes. Not offensive.",
+      "bleu_1": 0.2857,
+      "rouge1_f1": 0.3333,
+      "rougel_f1": 0.3333
+    },
+    {
+      "image_name": "meme_127.jpg",
+      "cue_words": [
+        "ബുദ്ധിമുട്ടാണ്.!",
+        "ഇവനെ",
+        "ചികിത്സിച്ചു"
+      ],
+      "synthesized_explanation": "Mocks an actor's toughness. Harmless.",
+      "ground_truth_explanation": "Speaking like a doctor, the man casually says that curing the other guy will be a bit difficult, a deliberate understatement meaning he is a hopeless case. The mock-serious diagnosis is sarcastic teasing, and his relaxed shrug shows no strong emotion.",
+      "bleu_1": 0.0,
+      "rouge1_f1": 0.0,
+      "rougel_f1": 0.0
+    },
+    {
+      "image_name": "meme_2506.jpg",
+      "cue_words": [
+        "ഒണ്ടടാ",
+        "വിശേഷം",
+        "പറിയാച്ചോ"
+      ],
+      "synthesized_explanation": "Kottayam dialect joke with 'vaanam'. Offensive.",
+      "ground_truth_explanation": "Kottayam dialect joke. Mild; not offensive.",
+      "bleu_1": 0.6667,
+      "rouge1_f1": 0.6667,
+      "rougel_f1": 0.6667
+    }
+  ]
+}
