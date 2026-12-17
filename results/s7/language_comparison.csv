@@ -1,0 +1,4 @@
+language,n_test_memes,Humour_macro_f1,Humour_accuracy,Sarcasm_macro_f1,Sarcasm_accuracy,Offensive_macro_f1,Offensive_accuracy,Irony_macro_f1,Irony_accuracy,Emotion_macro_f1,Emotion_accuracy,emotion_text_share_mean,emotion_pred_happy_rate,mean_words,subword_tokens_per_word,mean_abs_word_attribution
+Malayalam,333,0.5876,0.952,0.6733,0.8198,0.7502,0.7508,0.7007,0.8108,0.2097,0.3914,0.0911,0.4535,18.71,1.942,0.0136
+Manglish,95,0.492,0.9684,0.7352,0.7895,0.8211,0.8211,0.7825,0.7895,0.2756,0.4421,0.0587,0.5053,20.03,1.956,0.0124
+English,22,0.4884,0.9545,0.5753,0.7727,0.3995,0.5,0.6071,0.6364,0.2019,0.4545,0.0157,0.5455,12.86,1.453,0.0057

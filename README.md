@@ -126,6 +126,19 @@ python evaluate_ocr.py --no_tune  # re-score the current utils/config.py OCR set
 ```
 Writes `results/ocr_evaluation.json`. Current result on the test memes: character error rate 0.293 → 0.224, word error rate 0.497 → 0.414 after filtering out watermark-style text.
 
+### Step 3c (optional): Explainability & Error Analysis Report
+```bash
+python s7_analysis.py                # about 1 hour on a 4 GB GPU
+python s7_analysis.py --skip_images  # words, languages and errors only
+```
+Writes `results/s7/`:
+- top-10 words per emotion (Integrated Gradients, overall and per language)
+- a Malayalam vs Manglish comparison
+- an exact image-vs-text Shapley split of every test prediction
+- image LIME, SHAP and Grad-CAM figures over superpixels, with a region deletion test
+- `error_analysis.xlsx`: every misclassified test meme, with automatic error categories and a column to tag by hand
+- `S7_REPORT.md`: a summary of the tables
+
 ### Step 4: Run Meme Inference in Terminal
 ```bash
 # Recommended: Formatted terminal CLI table

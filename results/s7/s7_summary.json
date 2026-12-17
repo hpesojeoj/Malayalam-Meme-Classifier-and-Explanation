@@ -1,0 +1,68 @@
+{
+  "n_memes": 3000,
+  "n_test": 450,
+  "n_labelled_test": 444,
+  "n_emotion_errors": 264,
+  "test_scores": {
+    "Humour": {
+      "macro_f1": 0.5719,
+      "accuracy": 0.9556,
+      "mean_text_share": 0.2535
+    },
+    "Sarcasm": {
+      "macro_f1": 0.6904,
+      "accuracy": 0.8111,
+      "mean_text_share": 0.0806
+    },
+    "Offensive": {
+      "macro_f1": 0.7533,
+      "accuracy": 0.7533,
+      "mean_text_share": 0.3498
+    },
+    "Irony": {
+      "macro_f1": 0.7394,
+      "accuracy": 0.7978,
+      "mean_text_share": 0.0478
+    },
+    "Emotion": {
+      "macro_f1": 0.234,
+      "accuracy": 0.4054,
+      "mean_text_share": 0.0805
+    }
+  },
+  "emotion_pred_distribution_test": {
+    "Happy": 207,
+    "Neutral": 16,
+    "Angry": 148,
+    "Sad": 24,
+    "Surprise": 31,
+    "Fear": 18
+  },
+  "emotion_text_share_mean": 0.08053501230321389,
+  "emotion_text_share_median": 0.01869444927378246,
+  "ig_steps": 64,
+  "ig_completeness_median_rel_error": 0.0017341739935749791,
+  "image_region_faithfulness": {
+    "n_memes": 60,
+    "regions_removed": 5,
+    "approx_superpixels_per_image": 50,
+    "mean_prob_drop": {
+      "lime": 0.4683,
+      "shap": 0.4256,
+      "gradcam": 0.2352,
+      "random": 0.1337
+    },
+    "gain_over_random": {
+      "lime": 0.3346,
+      "shap": 0.2919,
+      "gradcam": 0.1014
+    },
+    "mean_spearman_agreement": {
+      "lime_vs_shap": 0.566,
+      "lime_vs_gradcam": 0.121,
+      "shap_vs_gradcam": 0.123
+    },
+    "classes_without_a_correct_test_prediction": [],
+    "notes": "Drop = predicted-emotion probability before minus after filling the top-5 superpixels with the mean colour. Higher is more faithful. Random = 5 random superpixels, 3 draws."
+  }
+}

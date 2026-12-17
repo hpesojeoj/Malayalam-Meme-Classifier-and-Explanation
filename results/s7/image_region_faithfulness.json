@@ -1,0 +1,23 @@
+{
+  "n_memes": 60,
+  "regions_removed": 5,
+  "approx_superpixels_per_image": 50,
+  "mean_prob_drop": {
+    "lime": 0.4683,
+    "shap": 0.4256,
+    "gradcam": 0.2352,
+    "random": 0.1337
+  },
+  "gain_over_random": {
+    "lime": 0.3346,
+    "shap": 0.2919,
+    "gradcam": 0.1014
+  },
+  "mean_spearman_agreement": {
+    "lime_vs_shap": 0.566,
+    "lime_vs_gradcam": 0.121,
+    "shap_vs_gradcam": 0.123
+  },
+  "classes_without_a_correct_test_prediction": [],
+  "notes": "Drop = predicted-emotion probability before minus after filling the top-5 superpixels with the mean colour. Higher is more faithful. Random = 5 random superpixels, 3 draws."
+}
