@@ -176,7 +176,11 @@ class MalayalamMemePredictor:
             idx = int(torch.argmax(probs_tensor).item())
             lbl = labels_list[idx] if idx < len(labels_list) else str(idx)
             conf = float(probs_tensor[idx].item())
-            return {"label": lbl, "confidence": round(conf, 4), "index": idx}
+            probabilities = {
+                (labels_list[i] if i < len(labels_list) else str(i)): round(float(p), 4)
+                for i, p in enumerate(probs_tensor.tolist())
+            }
+            return {"label": lbl, "confidence": round(conf, 4), "index": idx, "probabilities": probabilities}
 
         preds = {
             "humour": get_pred_dict(p_humour, self.config.humour_labels),
