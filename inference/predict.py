@@ -30,6 +30,7 @@ import torch.nn.functional as F
 from utils.config import Config, default_config
 from utils.seed import get_device
 from preprocessing.ocr import MalayalamOCR
+from preprocessing.ocr_postprocess import OCRPostConfig, load_training_vocab, load_blocklist, OCR_BLOCKLIST_PATH
 from preprocessing.text_preprocessing import MalayalamTextPreprocessor
 from preprocessing.image_preprocessing import get_image_transforms
 from models.multitask_model import MalayalamMemeMultiTaskModel
@@ -59,11 +60,15 @@ class MalayalamMemePredictor:
         self.config = config or default_config
         self.device = device or get_device(self.config.device)
 
+        post_cfg = OCRPostConfig.from_config(self.config)
         self.ocr = MalayalamOCR(
             languages=self.config.ocr_languages,
             confidence_threshold=self.config.ocr_confidence_threshold,
             tessdata_dir=self.config.tessdata_dir,
             engine=self.config.ocr_engine,
+            post_config=post_cfg,
+            vocab=load_training_vocab(self.config) if post_cfg.vocab_max_distance > 0 else None,
+            blocklist=load_blocklist(OCR_BLOCKLIST_PATH) if post_cfg.blocklist_share > 0 else None,
         )
         self.text_preprocessor = MalayalamTextPreprocessor()
         self.transform = get_image_transforms(image_size=self.config.image_size, is_training=False)

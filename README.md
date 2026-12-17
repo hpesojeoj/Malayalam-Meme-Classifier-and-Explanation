@@ -119,6 +119,13 @@ python train_explainer.py --resume   # continue a paused explainer run
 python train_explainer.py --skip_training   # evaluate the current explainer only
 ```
 
+### Step 3b (optional): Benchmark / Re-tune OCR
+```bash
+python evaluate_ocr.py            # cache Surya output, tune filters on training memes, report on the 450 test memes
+python evaluate_ocr.py --no_tune  # re-score the current utils/config.py OCR settings
+```
+Writes `results/ocr_evaluation.json`. Current result on the test memes: character error rate 0.293 → 0.224, word error rate 0.497 → 0.414 after filtering out watermark-style text.
+
 ### Step 4: Run Meme Inference in Terminal
 ```bash
 # Recommended: Formatted terminal CLI table

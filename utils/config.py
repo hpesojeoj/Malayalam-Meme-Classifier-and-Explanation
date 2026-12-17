@@ -135,6 +135,15 @@ class Config:
     ocr_engine: str = "surya"
     ocr_languages: List[str] = field(default_factory=lambda: ["mal", "eng"])
     ocr_confidence_threshold: float = 0.3
+    # Surya OCR post-processing (see preprocessing/ocr_postprocess.py), tuned by evaluate_ocr.py
+    # on 300 training memes. Original behaviour: min_confidence 0.25, everything else off.
+    ocr_min_confidence: float = 0.4      # drop low-confidence lines
+    ocr_min_rel_height: float = 0.4      # drop lines < 40% of the tallest line's height (watermarks)
+    ocr_edge_margin: float = 0.0         # edge filter: tested, did not help
+    ocr_edge_rel_height: float = 0.7
+    ocr_blocklist_share: float = 0.5     # drop lines that are >= 50% watermark words
+    ocr_vocab_max_distance: int = 0      # vocabulary correction: tested, made results worse
+    ocr_vocab_min_len: int = 4
     tessdata_dir: Path = field(init=False)
 
     # New dataset paths

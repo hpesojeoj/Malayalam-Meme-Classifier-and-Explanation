@@ -1,105 +1,180 @@
 {
-  "model_name": "Malayalam CRNN (CRAFT-Cropped Lines + CNN + BiLSTM + CTC)",
-  "epochs_trained": 20,
-  "training_time_seconds": 363.59,
-  "best_checkpoint": "C:\\Users\\jkumb\\Desktop\\malayalam_meme_classifier\\checkpoints\\ocr_crnn.pth",
-  "test_samples": 450,
-  "metrics": {
-    "character_error_rate (CER)": 0.8317,
-    "word_error_rate (WER)": 0.9988,
-    "character_accuracy": 16.83,
-    "word_accuracy": 0.12,
-    "sequence_exact_match_rate": 0.0
+  "engine": "Surya OCR 0.17 + line filtering + vocabulary correction",
+  "reference_text": "Meme_Text_Original (human transcription); case and whitespace ignored",
+  "metric_notes": "Corpus-level CER/WER = total edit distance / total reference length. Accuracy = 100 * (1 - error rate), floored at 0.",
+  "test_memes": 450,
+  "settings": {
+    "min_confidence": 0.4,
+    "min_rel_height": 0.4,
+    "edge_margin": 0.0,
+    "edge_rel_height": 0.7,
+    "blocklist_share": 0.5,
+    "vocab_max_distance": 0,
+    "vocab_min_len": 4
   },
-  "language_breakdown": {
-    "Malayalam": {
-      "count": 333,
-      "cer": 0.8324,
-      "wer": 0.9997,
-      "char_accuracy": 16.76,
-      "word_accuracy": 0.03
-    },
-    "Manglish": {
-      "count": 95,
-      "cer": 0.8416,
-      "wer": 0.9974,
-      "char_accuracy": 15.84,
-      "word_accuracy": 0.26
+  "test_baseline": {
+    "overall": {
+      "n": 450,
+      "cer": 0.2932,
+      "wer": 0.4971,
+      "char_accuracy": 70.68,
+      "word_accuracy": 50.29,
+      "median_meme_cer": 0.2039,
+      "memes_cer_below_0_1": 136
     },
     "English": {
-      "count": 22,
-      "cer": 0.7251,
-      "wer": 0.9894,
-      "char_accuracy": 27.49,
-      "word_accuracy": 1.06
+      "n": 22,
+      "cer": 0.448,
+      "wer": 0.3746,
+      "char_accuracy": 55.2,
+      "word_accuracy": 62.54,
+      "median_meme_cer": 0.38,
+      "memes_cer_below_0_1": 2
+    },
+    "Malayalam": {
+      "n": 333,
+      "cer": 0.2964,
+      "wer": 0.5255,
+      "char_accuracy": 70.36,
+      "word_accuracy": 47.45,
+      "median_meme_cer": 0.1887,
+      "memes_cer_below_0_1": 100
+    },
+    "Manglish": {
+      "n": 95,
+      "cer": 0.2644,
+      "wer": 0.4222,
+      "char_accuracy": 73.56,
+      "word_accuracy": 57.78,
+      "median_meme_cer": 0.1863,
+      "memes_cer_below_0_1": 34
     }
   },
-  "history": {
-    "train_loss": [
-      3.189951828122139,
-      3.176510775089264,
-      3.1547347605228424,
-      3.137154978513718,
-      3.0979893088340758,
-      3.063088762760162,
-      3.046590429544449,
-      3.0061517149209975,
-      2.9903187096118926,
-      2.938230812549591,
-      2.9002735763788223,
-      2.86936753988266,
-      2.8381404131650925,
-      2.8121020674705504,
-      2.7860239326953886,
-      2.7650088727474214,
-      2.7489892899990083,
-      2.7384172916412353,
-      2.728778916597366,
-      2.7235093623399735
-    ],
-    "test_cer": [
-      0.887785884663954,
-      0.8824891258594079,
-      0.9106741967167111,
-      0.8869790935877648,
-      0.8846990318507085,
-      0.8676511856321033,
-      0.8772274449277396,
-      0.8713343622842711,
-      0.8822085028763855,
-      0.860074365090501,
-      0.8593728076329451,
-      0.8467447733969412,
-      0.851427669426126,
-      0.8338711940507928,
-      0.8474989476638136,
-      0.8371860530377437,
-      0.8371685141013049,
-      0.8316963659323698,
-      0.8334677985126981,
-      0.8322225340255367
-    ],
-    "test_wer": [
-      1.0011879306248515,
-      1.0009503444998813,
-      1.0013067236873368,
-      1.0009503444998813,
-      1.0014255167498218,
-      1.0023758612497031,
-      1.0,
-      1.0023758612497031,
-      1.0011879306248515,
-      1.0019006889997624,
-      1.0029698265621287,
-      0.9982181040627227,
-      0.9992872416250891,
-      0.9980993110002376,
-      0.9992872416250891,
-      0.9983368971252079,
-      0.9990496555001188,
-      0.9988120693751484,
-      0.9983368971252079,
-      0.9985744832501782
-    ]
-  }
+  "test_after_postprocessing": {
+    "overall": {
+      "n": 450,
+      "cer": 0.224,
+      "wer": 0.4141,
+      "char_accuracy": 77.6,
+      "word_accuracy": 58.59,
+      "median_meme_cer": 0.1067,
+      "memes_cer_below_0_1": 217
+    },
+    "English": {
+      "n": 22,
+      "cer": 0.2455,
+      "wer": 0.2898,
+      "char_accuracy": 75.45,
+      "word_accuracy": 71.02,
+      "median_meme_cer": 0.1143,
+      "memes_cer_below_0_1": 11
+    },
+    "Malayalam": {
+      "n": 333,
+      "cer": 0.2288,
+      "wer": 0.4326,
+      "char_accuracy": 77.12,
+      "word_accuracy": 56.74,
+      "median_meme_cer": 0.1132,
+      "memes_cer_below_0_1": 155
+    },
+    "Manglish": {
+      "n": 95,
+      "cer": 0.2053,
+      "wer": 0.3722,
+      "char_accuracy": 79.47,
+      "word_accuracy": 62.78,
+      "median_meme_cer": 0.086,
+      "memes_cer_below_0_1": 51
+    }
+  },
+  "tuning": {
+    "tuning_memes": 300,
+    "baseline": {
+      "n": 300,
+      "cer": 0.3262,
+      "wer": 0.524,
+      "char_accuracy": 67.38,
+      "word_accuracy": 47.6,
+      "median_meme_cer": 0.25,
+      "memes_cer_below_0_1": 73
+    },
+    "filters_only": {
+      "settings": {
+        "min_confidence": 0.4,
+        "min_rel_height": 0.4,
+        "edge_margin": 0.0,
+        "edge_rel_height": 0.7,
+        "blocklist_share": 0.5,
+        "vocab_max_distance": 0,
+        "vocab_min_len": 4
+      },
+      "scores": {
+        "n": 300,
+        "cer": 0.2425,
+        "wer": 0.4294,
+        "char_accuracy": 75.75,
+        "word_accuracy": 57.06,
+        "median_meme_cer": 0.1295,
+        "memes_cer_below_0_1": 136
+      }
+    },
+    "chosen": {
+      "settings": {
+        "min_confidence": 0.4,
+        "min_rel_height": 0.4,
+        "edge_margin": 0.0,
+        "edge_rel_height": 0.7,
+        "blocklist_share": 0.5,
+        "vocab_max_distance": 0,
+        "vocab_min_len": 4
+      },
+      "scores": {
+        "n": 300,
+        "cer": 0.2425,
+        "wer": 0.4294,
+        "char_accuracy": 75.75,
+        "word_accuracy": 57.06,
+        "median_meme_cer": 0.1295,
+        "memes_cer_below_0_1": 136
+      }
+    }
+  },
+  "examples": [
+    {
+      "image": "meme_1554.jpg",
+      "cer_change": -1.963,
+      "reference": "തിരുപ്പാച്ചി മുത്തു. / സുറാ",
+      "before": "തിരുപ്പാച്ചി മുത്തു. WYW 720P VIDEO சன் பிக்சர்ஸ் கலாநிதி மாறன் -50 TMIM முறுகள் சினி ஆர்பக் CHA S.P. BITTE MARINE SANDLES MARINE 720P VIDEO TWW",
+      "after": "തിരുപ്പാച്ചി മുത്തു. WYW 720P VIDEO சன் பிக்சர்ஸ் கலாநிதி மாறன் -50 TMIM CHA 720P VIDEO TWW"
+    },
+    {
+      "image": "meme_2154.jpg",
+      "cer_change": -1.224,
+      "reference": "ഫൺ എന്നാ പേരിൽ / ഇതൊക്കെകൊണ്ട് എന്താണ് ഈ താളിഓലകൾ / ഉദേശിക്കുന്നത്?",
+      "before": "Caribo LEM FICE CTRALL MALAYALAM ഫൺ എന്നാ പേരിൽ SUBSCRIBE FAN FIGHT CLUB etroll malayalam ഇതൊക്കെകാണ്ട് എന്താണ്ട് ഈ താളിഓലകൾ 7. ama “ CTROLL MALAYALAM mmm ഉദേശിക്കുന്നത്?",
+      "after": "CTRALL MALAYALAM ഫൺ എന്നാ പേരിൽ ഇതൊക്കെകാണ്ട് എന്താണ്ട് ഈ താളിഓലകൾ ഉദേശിക്കുന്നത്?"
+    },
+    {
+      "image": "meme_1749.jpg",
+      "cer_change": -1.151,
+      "reference": "ലോക്ക് റിലീസ് പണ്ണീട്ട് അടി.. / ലോക്കിന്റെ കാര്യം പറഞ്ഞപ്പോഴാ..പണ്ട് ഞാൻ ദർമജന്റെ കുണ്ടിക്ക് ലോക്ക് വേടിക്കാൻ പോയപ്പോ.. / വാണരടി ടെ അപ്പുറത്ത് നിക്കുന്ന മൈരാ..എന്നെ ആ തോക്ക് വച്ച് വെടി വക്ക്..",
+      "before": "ലോക്ക് റിലീസ് പണ്ണിട്ട് അടിച ലോക്കിന്റെ കാര്യം പറഞ്ഞപ്പോഴാ..പണ്ട് ഞാൻ ദർമജന്റെ കണ്ടിക്ക് ലോക്ക് വേടിക്കാൻ പോയപ്പോ... OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY OF THE PARTY O വാണരടി ടെ അപ്പറത്ത് നിക്കുന്ന മൈരാ എന്നെ ആ തോക്ക് വച് വെടി വക്ക്",
+      "after": "ലോക്ക് റിലീസ് പണ്ണിട്ട് അടിച ലോക്കിന്റെ കാര്യം പറഞ്ഞപ്പോഴാ..പണ്ട് ഞാൻ ദർമജന്റെ കണ്ടിക്ക് ലോക്ക് വേടിക്കാൻ പോയപ്പോ... വാണരടി ടെ അപ്പറത്ത് നിക്കുന്ന മൈരാ എന്നെ ആ തോക്ക് വച് വെടി വക്ക്"
+    },
+    {
+      "image": "meme_1877.jpg",
+      "cer_change": 0.524,
+      "reference": "തൻ്റെ പേരെന്താ / Billie eilish / എന്ത് പല്ലി എല്ല് തിന്നന്നോ / എങ്ങനെ സാധിക്കുന്നു വാണമേ / സാധാരണ മനുഷ്യർ ഒക്കെ ചെയ്യുന്നപോലെ ഇരുന്ന് സാധിക്കും",
+      "before": "Billie eilish തൻ്റെ പേരെത്താ എങ്ങനെ എന്ത് പല്ലി എല്ല് തിന്നനോ സാധിക്കുന്നു വാണമേ സാധാരണ മനുഷ്യർ ഒക്കെ ചെയ്യുന്നപോലെ ഇരുന്ന് സാധിക്കും",
+      "after": "Billie eilish തൻ്റെ പേരെത്താ"
+    },
+    {
+      "image": "meme_1175.jpg",
+      "cer_change": 0.527,
+      "reference": "പ്ലേറ്റ് കൊട്ടിയാൽ / കൊറോണ നശിക്കും / ഇതാ ഒരാഴ്ചത്തേക്കുള്ള ഫുഡ്..ഇതും കഴിച്ച് ഇവിടെ എങ്ങാനും കിടന്നോ..കണ്ണാപ്പികൾ തേടി നടക്കുന്നുണ്ട് അവരുടെ മുമ്പിൽ എങ്ങാനും പെട്ടാൽ ബാക്കി ഉണ്ടാവില്ല",
+      "before": "പ്ലേറ്റ്കൊട്ടിയാൽ കൊരോണനശിക്കും ഇതാ ഒരാഴ്ചത്തേക്കുള്ള ഫുഡ്..ഇതും കഴിച്ച് ഇവിടെ എങ്ങാനും കിടന്നോ..കണ്ണാപ്പികൾ തേടി നടക്കുന്നുണ്ട് അവരുടെ മുമ്പിൽ എങ്ങാനും പെട്ടാൽ ബാക്കി ഉണ്ടാവില്ല",
+      "after": "പ്ലേറ്റ്കൊട്ടിയാൽ കൊരോണനശിക്കും എങ്ങാനും കിടന്നോ..കണ്ണാപ്പികൾ തേടി നടക്കുന്നുണ്ട്"
+    }
+  ]
 }

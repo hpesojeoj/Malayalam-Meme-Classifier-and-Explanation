@@ -16,6 +16,7 @@ from PIL import Image
 import torch
 
 from preprocessing.text_preprocessing import MalayalamTextPreprocessor
+from preprocessing.ocr_postprocess import OCRPostConfig, VocabCorrector, filter_lines, split_line
 
 SURYA_AVAILABLE = False
 try:
@@ -70,6 +71,9 @@ class MalayalamOCR:
         tessdata_dir: Optional[Union[str, Path]] = None,
         engine: str = "surya",
         use_text_detector: bool = True,
+        post_config: Optional[OCRPostConfig] = None,
+        vocab: Optional[VocabCorrector] = None,
+        blocklist: Optional[set] = None,
     ):
         self.languages = languages or ["mal", "eng"]
         self.confidence_threshold = confidence_threshold
@@ -78,6 +82,11 @@ class MalayalamOCR:
         self.use_text_detector = use_text_detector
         self.preprocessor = MalayalamTextPreprocessor()
         self.reader = None
+        # Surya line filtering / vocabulary correction (see preprocessing/ocr_postprocess.py).
+        # The default config reproduces the original behaviour (confidence >= 0.25 only).
+        self.post_config = post_config or OCRPostConfig(min_confidence=min(confidence_threshold, 0.25))
+        self.vocab = vocab
+        self.blocklist = blocklist or set()
 
         self._surya_foundation = None
         self._surya_recognition = None
@@ -106,49 +115,68 @@ class MalayalamOCR:
             self._surya_detection = None
             return False
 
-    def _extract_with_surya(self, pil_img: Image.Image) -> Optional[Dict[str, Any]]:
-        """Runs Surya OCR detection + recognition on the meme image."""
+    def surya_raw_lines(self, pil_img: Image.Image) -> Optional[List[Dict[str, Any]]]:
+        """
+        Runs Surya detection + recognition and returns every line before filtering:
+        [{"text", "confidence", "bbox": [x0, y0, x1, y1], "n_lines"}] in Surya's order.
+        Only obvious junk (empty text, repetition loops) is removed here.
+        """
         if not self._init_surya():
             return None
         try:
             preds = self._surya_recognition([pil_img], det_predictor=self._surya_detection)
-            if not preds or not preds[0].text_lines:
-                return None
-
-            lines = []
-            detections = []
-            for line in preds[0].text_lines:
-                conf = float(getattr(line, "confidence", 1.0) or 0.0)
-                raw_line = _HTML_TAG_RE.sub(" ", getattr(line, "text", "") or "").strip()
-                if not raw_line or conf < min(self.confidence_threshold, 0.25):
-                    continue
-                if _REPEAT_LOOP_RE.search(raw_line) or (len(raw_line) >= 6 and len(set(raw_line)) <= 2):
-                    continue
-                lines.append(raw_line)
-                bbox = getattr(line, "polygon", None) or getattr(line, "bbox", [])
-                detections.append({
-                    "bbox": bbox,
-                    "text": raw_line,
-                    "confidence": round(conf, 4),
-                })
-
-            if not lines:
-                return None
-
-            raw_text = " ".join(lines)
-            cleaned = self.preprocessor.clean(raw_text)
-            if not cleaned:
-                return None
-
-            return {
-                "raw_text": raw_text,
-                "cleaned_text": cleaned,
-                "detections": detections,
-                "model_used": "surya_ocr",
-            }
         except Exception as e:
             print(f"[MalayalamOCR] Surya OCR failed: {e}")
             return None
+        if not preds or not preds[0].text_lines:
+            return []
+        lines = []
+        for line in preds[0].text_lines:
+            text, n_lines = split_line(getattr(line, "text", "") or "")
+            if not text:
+                continue
+            if _REPEAT_LOOP_RE.search(text) or (len(text) >= 6 and len(set(text)) <= 2):
+                continue
+            bbox = getattr(line, "bbox", None) or [0, 0, 0, 0]
+            lines.append({
+                "text": text,
+                "confidence": float(getattr(line, "confidence", 1.0) or 0.0),
+                "bbox": [float(v) for v in bbox],
+                "n_lines": n_lines,
+            })
+        return lines
+
+    def postprocess_lines(
+        self, lines: List[Dict[str, Any]], img_size: Tuple[int, int]
+    ) -> Tuple[str, List[Dict[str, Any]]]:
+        """Applies line filtering then vocabulary correction; returns the joined text."""
+        kept = filter_lines(lines, img_size, self.post_config, blocklist=self.blocklist)
+        text = " ".join(l["text"] for l in kept)
+        if self.vocab is not None and self.post_config.vocab_max_distance > 0:
+            text = self.vocab.correct(
+                text, max_distance=self.post_config.vocab_max_distance, min_len=self.post_config.vocab_min_len
+            )
+        return text, kept
+
+    def _extract_with_surya(self, pil_img: Image.Image) -> Optional[Dict[str, Any]]:
+        """Runs Surya OCR, then filtering and vocabulary correction."""
+        lines = self.surya_raw_lines(pil_img)
+        if not lines:
+            return None
+        raw_text, kept = self.postprocess_lines(lines, pil_img.size)
+        if not raw_text.strip():
+            return None
+        cleaned = self.preprocessor.clean(raw_text)
+        if not cleaned:
+            return None
+        return {
+            "raw_text": raw_text,
+            "cleaned_text": cleaned,
+            "detections": [
+                {"bbox": l["bbox"], "text": l["text"], "confidence": round(l["confidence"], 4)} for l in kept
+            ],
+            "model_used": "surya_ocr",
+        }
 
     def _configure_tesseract(self, tesseract_cmd: Optional[str] = None) -> bool:
         """Locates Tesseract binary and configures TESSDATA_PREFIX for Malayalam."""
